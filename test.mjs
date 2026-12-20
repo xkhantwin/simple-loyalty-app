@@ -194,13 +194,9 @@ try {
   await demo(m, "may");
   await m.locator(".qr").waitFor();
   await demo(a, "owner");
-  for (const page of [m, a]) {
-    await page.locator("footer").waitFor();
-    assert.doesNotMatch(
-      await page.locator("footer").innerText(),
-      /firebase|demo|development/i,
-    );
-  }
+  assert.equal(await m.locator("footer").count(), 0);
+  assert.equal(await m.locator("h1").innerText(), "May’s wallet");
+  assert.equal(await a.locator("footer").innerText(), "Owner · owner");
   await tap("Users");
   await tap("Add user");
   await fill(a, "Lin", "lin@example.test");

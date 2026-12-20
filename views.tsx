@@ -194,9 +194,7 @@ function Entry({ c }: { c: ReturnType<typeof useCheckout> }) {
             <button onClick={c.next}>Cancel unpaid sale</button>
           </div>
           {demo && (
-            <button onClick={() => c.scan(s.member)}>
-              Rescan {s.name}
-            </button>
+            <button onClick={() => c.scan(s.member)}>Rescan {s.name}</button>
           )}
         </div>
       </div>
@@ -573,25 +571,27 @@ function App() {
               <Checkout />
             )}
           </main>
-          <footer>
-            {user.name} · {user.role}
-            {demo && user.role === "owner" && tab === "Settings" && (
-              <button
-                onClick={() => {
-                  if (
-                    confirm(
-                      "Delete all demo accounts and purchases and restore the original demo?",
-                    )
-                  ) {
-                    select("Checkout");
-                    a.leave(true);
-                  }
-                }}
-              >
-                Reset demo
-              </button>
-            )}
-          </footer>
+          {!isWallet && (
+            <footer>
+              {user.name} · {user.role}
+              {demo && user.role === "owner" && tab === "Settings" && (
+                <button
+                  onClick={() => {
+                    if (
+                      confirm(
+                        "Delete all demo accounts and purchases and restore the original demo?",
+                      )
+                    ) {
+                      select("Checkout");
+                      a.leave(true);
+                    }
+                  }}
+                >
+                  Reset demo
+                </button>
+              )}
+            </footer>
+          )}
         </div>
       )}
     </>
