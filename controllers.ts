@@ -1,3 +1,4 @@
+import { FirebaseError } from "firebase/app";
 import { useState, useEffect, useRef } from "react";
 import Scanner from "qr-scanner";
 import QR from "qrcode";
@@ -16,6 +17,29 @@ import { firebaseApi, observe, observeRole } from "./firebase-client";
 export const demo = import.meta.env.MODE === "mock";
 import { isWallet } from "./portal";
 export { isWallet };
+function userMessage(error: unknown): string {
+  if (error instanceof FirebaseError) {
+    switch (error.code) {
+      case "auth/email-already-in-use":
+        return "That email is already registered.";
+      case "auth/invalid-email":
+        return "Enter a valid email address.";
+      case "auth/weak-password":
+        return "Choose a stronger password.";
+      case "auth/too-many-requests":
+        return "Too many attempts. Please wait a few minutes and try again.";
+      case "permission-denied":
+        return "You don’t have permission to do that.";
+      case "auth/network-request-failed":
+      case "unavailable":
+        return "Check your connection and try again.";
+      default:
+        return "Couldn’t complete that request. Please try again.";
+    }
+  }
+  return error instanceof Error ? error.message : "Please try again.";
+}
+
 const key =
   (demo ? "mock." : "firebase.") +
   (isWallet ? "member.session" : "business.session");
@@ -91,7 +115,7 @@ export function useAccess() {
       if (!isWallet) sessionStorage.setItem("operatorId", result.user.id);
       set(result.user);
     } catch (e) {
-      warn((e as Error).message);
+      warn(userMessage(e));
     } finally {
       lock(false);
     }
@@ -118,7 +142,7 @@ export function useTeam() {
     api
       .users()
       .then(set)
-      .catch((e) => warn(e.message));
+      .catch((e) => warn(userMessage(e)));
   }, []);
   async function save(
     input: (Registration & { role: TeamRole }) | { id: string; role: TeamRole },
@@ -143,7 +167,7 @@ export function useTeam() {
       );
       return true;
     } catch (e) {
-      warn((e as Error).message);
+      warn(userMessage(e));
       return false;
     } finally {
       lock(false);
@@ -158,7 +182,7 @@ export function useMembers() {
     api
       .members()
       .then(set)
-      .catch((e) => warn(e.message));
+      .catch((e) => warn(userMessage(e)));
   }, []);
   return { members, error };
 }
@@ -251,7 +275,7 @@ export function useCheckout() {
   const scanning = useRef(false);
   async function scan(m: string) {
     if (sale) {
-      await api.scan(m).catch((e) => warn(String(e)));
+      await api.scan(m).catch((e) => warn(userMessage(e)));
       return;
     }
     if (scanning.current || waiting) return;
@@ -264,7 +288,7 @@ export function useCheckout() {
           prev || { ...data, bill: 0, spent: 0, id: crypto.randomUUID() },
       );
     } catch (e) {
-      warn(String(e));
+      warn(userMessage(e));
       scanning.current = false;
     }
   }
@@ -281,7 +305,7 @@ export function useCheckout() {
       hold(null);
       set(null);
     } catch (e) {
-      warn(String(e));
+      warn(userMessage(e));
     } finally {
       lock(false);
     }
@@ -370,7 +394,7 @@ export function useRate() {
       load(await api.set(/^\d+$/.test(value) ? Number(value) : 0));
       ok(true);
     } catch (e) {
-      warn(String(e));
+      warn(userMessage(e));
     }
   }
   return {

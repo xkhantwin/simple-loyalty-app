@@ -282,6 +282,6 @@ export const firebaseApi: API = {
     return receipt(await read(ref));
   },
   async reset() {
-    throw Error("Reset is disabled for Firebase.");
+    throw Error("Reset is unavailable.");
   },
 };

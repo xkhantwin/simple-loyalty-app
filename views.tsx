@@ -195,7 +195,7 @@ function Entry({ c }: { c: ReturnType<typeof useCheckout> }) {
           </div>
           {demo && (
             <button onClick={() => c.scan(s.member)}>
-              Local demo · Rescan {s.name}
+              Rescan {s.name}
             </button>
           )}
         </div>
@@ -574,7 +574,7 @@ function App() {
             )}
           </main>
           <footer>
-            {demo ? "Local demo" : "Firebase"} · {user.name} · {user.role}
+            {user.name} · {user.role}
             {demo && user.role === "owner" && tab === "Settings" && (
               <button
                 onClick={() => {

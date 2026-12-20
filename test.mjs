@@ -194,6 +194,13 @@ try {
   await demo(m, "may");
   await m.locator(".qr").waitFor();
   await demo(a, "owner");
+  for (const page of [m, a]) {
+    await page.locator("footer").waitFor();
+    assert.doesNotMatch(
+      await page.locator("footer").innerText(),
+      /firebase|demo|development/i,
+    );
+  }
   await tap("Users");
   await tap("Add user");
   await fill(a, "Lin", "lin@example.test");
@@ -234,7 +241,7 @@ try {
   await role("staff");
   await scanDemo();
   await digits(10000);
-  await tap("Local demo · Rescan May");
+  await tap("Rescan May");
   await record();
   await tap("Scan next");
   await m.getByText("10", { exact: true }).waitFor();
