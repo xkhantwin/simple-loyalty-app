@@ -423,13 +423,11 @@ function Login({ a }: { a: ReturnType<typeof useAccess> }) {
             ))}
           </details>
         )}
-        <a
-          href={isWallet ? "/admin" : "/member"}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {isWallet ? "Open admin panel" : "Open customer wallet"} ↗
-        </a>
+        {!isWallet && (
+          <a href="/" target="_blank" rel="noreferrer">
+            Open customer wallet ↗
+          </a>
+        )}
       </section>
     </main>
   );

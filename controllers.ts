@@ -14,7 +14,8 @@ import {
 } from "./models";
 import { firebaseApi, observe, observeRole } from "./firebase-client";
 export const demo = import.meta.env.MODE === "mock";
-export const isWallet = location.pathname === "/member";
+import { isWallet } from "./portal";
+export { isWallet };
 const key =
   (demo ? "mock." : "firebase.") +
   (isWallet ? "member.session" : "business.session");

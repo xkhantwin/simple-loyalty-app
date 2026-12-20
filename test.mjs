@@ -151,6 +151,10 @@ try {
     digits = (n) => a.keyboard.type(String(n), { delay: 45 }),
     record = () => tap("Record paid sale");
   await m.goto(url + "/member");
+  await m.waitForURL(url + "/");
+  await m.goto(url + "/");
+  await m.getByText("Sign up", { exact: true }).waitFor();
+  assert.equal(await m.locator('a[href="/admin"]').count(), 0);
   await a.goto(url + "/admin");
   const btn = (p, name) => p.getByRole("button", { name, exact: true }).click();
   const demo = async (p, id) => {

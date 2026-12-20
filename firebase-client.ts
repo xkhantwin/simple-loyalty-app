@@ -1,3 +1,4 @@
+import { isWallet } from "./portal";
 import { initializeApp, deleteApp } from "firebase/app";
 import {
   initializeAuth,
@@ -71,7 +72,7 @@ let memberId = "";
 async function me(): Promise<User> {
   await auth.authStateReady();
   const { uid: id, email } = current();
-  if (location.pathname === "/member") {
+  if (isWallet) {
     const mapping = await read(customer(id));
     if (!mapping.exists()) throw Error("No wallet found for this login.");
     memberId = data(mapping).member;

@@ -8,7 +8,7 @@ Run both React apps on localhost with Firebase Authentication and Cloud Firestor
 2. Enable email/password authentication and a default Firestore database. Register a web app. In an ignored `.env.local`, set `VITE_FIREBASE_CONFIG` to a single-line JSON object with the web app's apiKey, projectId, authDomain and appId. These client values are visible to browsers. Never put a service account in this variable.
 3. For a new project, review and publish `firestore.rules` using `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID`. Check for existing rules before deploying.
 4. Once per new project, place the Admin SDK file at `../.secrets/firebase-admin.json` outside this repository or set GOOGLE_APPLICATION_CREDENTIALS to an external path. Run `npm run setup-owner`. The initial owner details go to `owner.txt` next to that file. Set OWNER_EMAIL to a reachable address before setup if you need password recovery. The default is a test mailbox. The app needs no private key at runtime.
-5. Run `npm run dev`. Open the [wallet](http://localhost:5289/member) and [admin panel](http://localhost:5289/admin) in separate tabs. Sign up as a customer. Sign in as owner to add team accounts and manage the rate. The initial rate is 1 point earned per 1,000 MMK paid. Each point spent covers 1 MMK.
+5. Run `npm run dev`. Open the [wallet](http://localhost:5289/) and [admin panel](http://localhost:5289/admin) in separate tabs. Sign up as a customer. Sign in as owner to add team accounts and manage the rate. The initial rate is 1 point earned per 1,000 MMK paid. Each point spent covers 1 MMK.
 6. Tap Scan wallet and show the customer's QR on another screen. Enter the bill and agreed points. Record once after payment. Check History and the updated wallet.
 
 The customer mapping links a Firebase UID to a random wallet ID. Roles live in staff documents. Only the owner can assign staff and admin access. Creating a team login uses a separate in-memory Auth instance so the owner stays signed in. Checkout writes the receipt and balance in one Firestore transaction. Security Rules validate both writes.
@@ -21,7 +21,7 @@ Run the Firestore emulator on 127.0.0.1 port 8199 with firestore.rules, then run
 
 Run `npm run demo`. The following accounts, data and reset instructions apply only to mock mode on port 5288.
 
-Open [Customer wallet](http://localhost:5288/member) and [Admin Panel](http://localhost:5288/admin). Use **Demo accounts** or enter the email below with the shared fictional password **Demo1234**.
+Open [Customer wallet](http://localhost:5288/) and [Admin Panel](http://localhost:5288/admin). Use **Demo accounts** or enter the email below with the shared fictional password **Demo1234**.
 
 | Email | Tools |
 | --- | --- |

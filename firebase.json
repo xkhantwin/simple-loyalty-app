@@ -2,6 +2,7 @@
   "firestore": { "rules": "firestore.rules" },
   "hosting": {
     "public": "dist",
+    "redirects": [{ "source": "/member", "destination": "/", "type": 301 }],
     "rewrites": [{ "source": "**", "destination": "/index.html" }]
   }
 }
