@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function self(uid) { return request.auth != null && request.auth.uid == uid; }
+    function team(roles) {
+      let staff = get(/databases/$(database)/documents/staff/$(request.auth.uid)).data;
+      return staff.role in roles && request.auth.token.auth_time >= staff.changed.seconds();
+    }
+    function operator() { return team(['staff','admin','owner']); }
+    function manager() { return team(['admin','owner']); }
+    function owner() { return team(['owner']); }
+    function amount(n) { return n is int && n >= 0 && n <= 9007199254740991; }
+    function named(n) { return n is string && n.size() > 0 && n.size() <= 60; }
+    function uuid(id) { return id is string && id.matches('[a-f0-9-]{36}'); }
+
+    match /staff/{uid} {
+      allow get: if self(uid) || owner();
+      allow list: if owner();
+      allow create: if owner() && !self(uid)
+        && !exists(/databases/$(database)/documents/customers/$(uid))
+        && request.resource.data.keys().hasOnly(['name','email','role','changed'])
+        && request.resource.data.role in ['staff','admin']
+        && named(request.resource.data.name) && request.resource.data.email is string
+        && request.resource.data.changed == request.time;
+      allow update: if owner() && !self(uid) && resource.data.role in ['staff','admin']
+        && request.resource.data.role in ['staff','admin']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','changed'])
+        && request.resource.data.changed == request.time;
+    }
+    match /settings/earning {
+      allow get: if operator();
+      allow create, update: if manager() && request.resource.data.keys().hasOnly(['rate'])
+        && amount(request.resource.data.rate) && request.resource.data.rate > 0;
+    }
+    match /customers/{uid} {
+      allow get: if self(uid);
+      allow create: if self(uid) && !exists(/databases/$(database)/documents/staff/$(uid))
+        && request.resource.data.keys().hasOnly(['member']) && uuid(request.resource.data.member)
+        && getAfter(/databases/$(database)/documents/members/$(request.resource.data.member)).data.uid == uid;
+    }
+    match /members/{id} {
+      allow get: if request.auth != null && (operator() || resource.data.uid == request.auth.uid);
+      allow list: if manager();
+      allow create: if request.auth != null && uuid(id)
+        && request.resource.data.keys().hasOnly(['uid','name','balance','last'])
+        && self(request.resource.data.uid) && named(request.resource.data.name)
+        && request.resource.data.balance == 0 && request.resource.data.last == ''
+        && getAfter(/databases/$(database)/documents/customers/$(request.auth.uid)).data.member == id;
+      function paired(wallet) {
+        let ref = /databases/$(database)/documents/receipts/$(wallet.last);
+        let receipt = getAfter(ref).data;
+        return uuid(wallet.last) && !exists(ref) && receipt.member == id
+          && receipt.closing == wallet.balance && amount(wallet.balance);
+      }
+      allow update: if operator()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance','last'])
+        && paired(request.resource.data);
+    }
+    match /receipts/{id} {
+      allow get: if operator() && (manager() || !exists(/databases/$(database)/documents/receipts/$(id))
+        || resource.data.staff == request.auth.uid);
+      allow list: if manager();
+      function valid(r) {
+        let ref = /databases/$(database)/documents/members/$(r.member);
+        let old = get(ref).data;
+        let after = getAfter(ref).data;
+        return r.keys().hasOnly(['id','staff','member','name','balance','last','rate','bill','spent','paid','earned','closing','time'])
+          && uuid(id) && r.id == id && uuid(r.member) && r.staff == request.auth.uid
+          && r.time == request.time && r.name == old.name && r.balance == old.balance
+          && r.last == old.last && old.last != id && after.last == id && after.balance == r.closing
+          && r.rate == get(/databases/$(database)/documents/settings/earning).data.rate
+          && amount(r.rate) && r.rate > 0 && amount(r.bill) && r.bill > 0
+          && amount(r.spent) && r.spent <= r.balance && r.spent <= r.bill
+          && amount(r.paid) && r.paid == r.bill - r.spent
+          && amount(r.earned) && r.earned == int(r.paid / r.rate)
+          && amount(r.closing) && r.closing == r.balance - r.spent + r.earned;
+      }
+      allow create: if operator() && valid(request.resource.data);
+    }
+  }
+}

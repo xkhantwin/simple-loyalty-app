@@ -1,0 +1,37 @@
+{
+  "name": "build",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "sh test-local.sh",
+    "dev": "vite --port 5289 --strictPort",
+    "build": "tsc && vite build",
+    "demo": "vite --mode mock --port 5288 --strictPort",
+    "setup-owner": "node --env-file=.env.local setup-owner.mjs",
+    "test-rules": "node test-rules.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/google-sans": "^5.3.5",
+    "@fontsource/noto-sans-myanmar": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "lucide-react": "^1.94.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "qr-scanner": "^1.4.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

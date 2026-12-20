@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-labelledby="name">
+  <title id="name">Simple Loyalty App</title>
+  <path d="M21 6H6v15m37-15h15v15M6 43v15h15m37-15v15H43" fill="none" stroke="#1A1A1A" stroke-width="6" stroke-linejoin="round"/>
+  <path fill="#D82C2C" d="M32 48 16 32C6 21 22 9 32 21 42 9 58 21 48 32Z"/>
+</svg>
