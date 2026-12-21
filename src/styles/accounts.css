@@ -1,0 +1,62 @@
+.auth {
+  margin: clamp(24px, 7vh, 92px) auto 12px;
+}
+.kicker {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+form label {
+  display: block;
+  margin: 14px 0 8px;
+  font-weight: 500;
+}
+form input,
+form select {
+  margin-top: 5px;
+  display: block;
+  width: 100%;
+  border: 1px solid var(--ink);
+  padding: 12px;
+  cursor: text;
+}
+form select {
+  cursor: pointer;
+}
+.logout {
+  width: auto;
+  margin-left: auto;
+  font-size: 14px;
+}
+.demo {
+  border-top: 1px solid var(--cool);
+  padding-top: 8px;
+  margin: 18px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 12px 0;
+  font-weight: 500;
+}
+.auth a {
+  display: block;
+  text-align: center;
+  color: var(--blue);
+  padding: 12px;
+}
+.user {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--cool);
+  padding: 12px 0;
+  gap: 8px;
+}
+.user small {
+  display: block;
+}
+.user select {
+  background: var(--mist);
+}

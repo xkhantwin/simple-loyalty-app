@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 dir=$(mktemp -d "${TMPDIR:-/tmp}/simple-loyalty.XXXXXX")
 # Run only on a new, empty database. Never reset the active demo.
 export LOYALTY_TEST_DIR="$dir"
@@ -9,4 +9,4 @@ pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 sleep 1
 kill -0 "$pid" || { cat "$dir/server.log"; exit 1; }
-TEST_URL=http://localhost:5297 node test.mjs
+TEST_URL=http://localhost:5297 node tests/browser.mjs

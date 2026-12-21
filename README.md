@@ -2,9 +2,13 @@
 
 Run both React apps on localhost with Firebase Authentication and Cloud Firestore. Changes in this mode persist in the connected project. No Cloud Functions are needed.
 
+See the [coding guide](CODING.md) for the folder structure and a walkthrough of checkout.
+
+For a clean local demo without a Firebase project, run `npm ci` and `npm run demo` with Node 24.12 or later. See [demo accounts](#optional-offline-demo). If Firebase is already configured, run `npm run dev` and skip project setup.
+
 ## Firebase development
 
-1. Use Node 22.22 or later and run `npm ci`.
+1. Use Node 24.12 or later (see `.nvmrc`) and run `npm ci`.
 2. Enable email/password authentication and a default Firestore database. Register a web app. In an ignored `.env.local`, set `VITE_FIREBASE_CONFIG` to a single-line JSON object with the web app's apiKey, projectId, authDomain and appId. These client values are visible to browsers. Never put a service account in this variable.
 3. For a new project, review and publish `firestore.rules` using `firebase deploy --only firestore:rules --project YOUR_PROJECT_ID`. Check for existing rules before deploying.
 4. Once per new project, place the Admin SDK file at `../.secrets/firebase-admin.json` outside this repository or set GOOGLE_APPLICATION_CREDENTIALS to an external path. Run `npm run setup-owner`. The initial owner details go to `owner.txt` next to that file. Set OWNER_EMAIL to a reachable address before setup if you need password recovery. The default is a test mailbox. The app needs no private key at runtime.
@@ -15,7 +19,15 @@ The customer mapping links a Firebase UID to a random wallet ID. Roles live in s
 
 ## Tests
 
-Run the Firestore emulator on 127.0.0.1 port 8199 with firestore.rules, then run `npm run test-rules`. This test targets a demo project on loopback only. The mock tests below use a separate server.
+| Command | What it checks |
+| --- | --- |
+| `npm run test:unit` | Earn, spend, rounding and invalid amounts. |
+| `npm test` | Unit tests, then the isolated mock API and Playwright suite on port 5297. Install Chromium once with `npx playwright install chromium`. |
+| `npm run test-rules` | Firestore access and atomic checkout using a local emulator on 127.0.0.1 port 8199 with `firestore.rules` loaded. Uses project `demo-loyalty`. |
+| `npm run lint` and `npm run format:check` | ESLint, React Hooks and Prettier checks. |
+| `npm run build` | TypeScript checks and a production bundle in `dist/`. |
+
+For a visual comparison, run `SHOTS=.local/screens npm test`. The screenshots mask random QR codes, receipt IDs and timestamps. The simulated camera still scans the actual test QR code.
 
 ## Optional offline demo
 
@@ -41,7 +53,4 @@ Only customers can sign up. Use an unused test email, a fictional name and a pas
 
 Use fictional data only. No money is processed. **Owner → Settings → Reset demo** deletes all local accounts and purchases and restores the original four demo users. For normal testing, leave existing data alone.
 
-## Verify and maintain
-
-- `npm run build` type-checks and bundles the client. Run `npx playwright install chromium` if needed. `npm test` starts its own test server on port 5297 with an isolated data file.
-- The local server keeps salted password hashes, wallets and receipts in `.local/db.json`. It automatically imports May’s older single-wallet demo. Sessions expire when the server restarts. Pending transactions are stored per operator in the same tab. Check the original receipt before retrying and stop on mismatches.
+The mock server keeps salted password hashes, wallets and receipts in `.local/db.json`. Sessions expire when the server restarts. Pending transactions are stored per operator in the same tab. Check the original receipt before retrying and stop on mismatches.

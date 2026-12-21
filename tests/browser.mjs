@@ -172,6 +172,7 @@ try {
       await p.screenshot({
         path: process.env.SHOTS + "/" + id + ".png",
         fullPage: true,
+        mask: [p.locator(".qr, article h2, article small")],
       });
     }
   };
@@ -273,6 +274,7 @@ try {
       await p.evaluate(() => window.scrollTo(0, 0));
       const b = await p.locator(selector).boundingBox();
       console.log(width, selector, b.y + b.height);
+      if (p === m) await shot(m, "wallet-" + width);
       if (p === a) {
         const nav = await a.locator("nav").boundingBox();
         if (width < 768) assert(b.y + b.height <= nav.y);

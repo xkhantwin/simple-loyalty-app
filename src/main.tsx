@@ -1,0 +1,11 @@
+import { createRoot } from "react-dom/client";
+import { App } from "./App";
+import "@fontsource-variable/google-sans/index.css";
+import "@fontsource/noto-sans-myanmar/myanmar-400.css";
+import "@fontsource/noto-sans-myanmar/myanmar-500.css";
+import "@fontsource/noto-sans-myanmar/myanmar-700.css";
+import "./styles/base.css";
+import "./styles/checkout.css";
+import "./styles/accounts.css";
+import "./styles/navigation.css";
+createRoot(document.getElementById("root")!).render(<App />);

@@ -1,15 +1,18 @@
 {
-  "name": "build",
+  "name": "simple-loyalty-app",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Customer wallet and admin portal for Simple Loyalty App",
   "scripts": {
-    "test": "sh test-local.sh",
+    "test": "npm run test:unit && sh tests/run-browser.sh",
     "dev": "vite --port 5289 --strictPort",
     "build": "tsc && vite build",
     "demo": "vite --mode mock --port 5288 --strictPort",
-    "setup-owner": "node --env-file=.env.local setup-owner.mjs",
-    "test-rules": "node test-rules.mjs"
+    "setup-owner": "node --env-file=.env.local scripts/setup-owner.mjs",
+    "test-rules": "node tests/rules.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.mjs",
+    "lint": "eslint src server tests scripts vite.config.ts",
+    "format": "prettier --write src server tests scripts vite.config.ts",
+    "format:check": "prettier --check src server tests scripts vite.config.ts"
   },
   "keywords": [],
   "author": "",
@@ -18,20 +21,28 @@
   "dependencies": {
     "@fontsource-variable/google-sans": "^5.3.5",
     "@fontsource/noto-sans-myanmar": "^5.3.1",
+    "firebase": "^13.5.1",
+    "lucide-react": "^1.94.0",
+    "qr-scanner": "^1.4.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "firebase": "^13.5.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "firebase-admin": "^14.7.0",
-    "lucide-react": "^1.94.0",
+    "globals": "^17.15.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
-    "qr-scanner": "^1.4.2",
-    "qrcode": "^1.5.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^7.3.8"
   }
 }
